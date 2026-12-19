@@ -2,7 +2,7 @@ import { Slot } from '@radix-ui/react-slot';
 import type { VariantProps } from 'class-variance-authority';
 import { cva } from 'class-variance-authority';
 import { PanelLeftIcon } from 'lucide-react';
-import { createContext } from 'react';
+import * as React from 'react';
 import { Button } from '@/components/base/button';
 import { Input } from '@/components/base/input';
 import { Separator } from '@/components/base/separator';
@@ -40,7 +40,7 @@ interface SidebarContextProps {
   toggleSidebar: () => void;
 }
 
-const SidebarContext = createContext<SidebarContextProps | null>(null);
+const SidebarContext = React.createContext<SidebarContextProps | null>(null);
 
 function useSidebar() {
   const context = React.useContext(SidebarContext);

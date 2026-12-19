@@ -79,7 +79,7 @@ type SnakeToCamelCase<S extends string> = S extends `${infer First}_${infer Seco
   : S;
 
 type SnakeToCamel<Type> = {
-  [Key in keyof Type as SnakeToCamelCase<K & string>]: Type[Key] extends object
+  [Key in keyof Type as SnakeToCamelCase<Key & string>]: Type[Key] extends object
     ? Type[Key] extends (infer Unknown)[]
       ? Unknown extends object
         ? SnakeToCamel<Unknown>[]
@@ -89,7 +89,7 @@ type SnakeToCamel<Type> = {
 };
 
 // oxlint-disable-next-line typescript/no-explicit-any -- this should handle many data types
-export const snakeToCamel<T extends Record<string, any>>(obj: T): SnakeToCamel<T> = () => {
+export function snakeToCamel<T extends Record<string, any>>(obj: T): SnakeToCamel<T> {
   if (obj === null || typeof obj !== 'object') return obj;
 
   if (Array.isArray(obj))
